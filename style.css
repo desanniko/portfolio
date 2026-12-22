@@ -71,10 +71,6 @@ figcaption{position:absolute;top:calc(100% + 13px);width:100%;display:flex;align
 #caption{flex:1}
 figcaption button{width:40px;height:40px;background:center/28px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Cpath d='M1 8H31M22 1Q25 7 31 8Q25 9 22 15' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E")}
 #prev{rotate:180deg}
-.zoom figure{position:fixed;inset:30px 6vw 80px;background:white;z-index:10}
-.zoom:before{content:"";background:white;position:fixed;inset:0;z-index:9}
-.zoom :is(nav,header){visibility:hidden}
-.zoom #expand:after{content:"Close ×";position:absolute;right:0;top:0;background:white;padding:8px}
 #loader{background:white;z-index:20;display:grid;place-items:center;perspective:1400px}
 #loader>img{position:absolute;left:16px}
 #stack{position:absolute;width:min(28vw,352px);aspect-ratio:4/5}
@@ -159,7 +155,6 @@ nav button sup,nav button[aria-current] sup,nav button:hover sup{color:#999;marg
 nav button[aria-current] sup:after{content:'';position:absolute;margin:4px 0 0 3px;width:4px;height:4px;border-radius:50%;background:#000}
 #project figure{width:min(100%,calc((100dvh - clamp(96px,15dvh,180px) - 110px)*.8));aspect-ratio:4/5;justify-self:center;align-self:center}
 #frame{aspect-ratio:4/5;height:auto;width:100%}
-.zoom #project figure{width:min(90vw,84dvh*.8);height:auto;margin:auto;inset:0}
 #project #title{font-size:min(5vw,9dvh)}
 #project #title.planetarium{font-size:min(4.35vw,8dvh)}
 @media(max-width:800px){
@@ -172,3 +167,213 @@ nav button[aria-current] sup:after{content:'';position:absolute;margin:4px 0 0 3
 #about .face{margin-bottom:-12px}
 }
 #photo{object-fit:cover} #loader>.logo{line-height:.86} .logo{letter-spacing:-.034em} #cursor svg{display:block}
+
+/* V4.2 — archive / case study. One grid and two distinct navigation levels. */
+:root{--pad:clamp(16px,2.25vw,32px);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px}
+header{inset:16px var(--pad) auto;align-items:flex-start}
+.coordinates{position:absolute;top:calc(100% + 12px);left:0;right:0;display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums;opacity:.65}
+#work .face{width:min(150vw,166dvh);top:50%;transform:translate(-50%,-46%);opacity:.24}
+#work .face svg path{stroke-linejoin:round;stroke-linecap:round}
+#work .label{align-items:baseline;color:#737373}
+#work .label strong{color:#777}
+#work .tile:is(:hover,:focus-visible) .label strong{color:#0a0a0a}
+#project{
+ --case-top:clamp(96px,12.5dvh,144px);
+ --case-bottom:108px;
+ --pager-h:44px;
+ --frame-w:min(41vw,calc((100dvh - var(--case-top) - var(--case-bottom) - var(--pager-h)) * .8),660px);
+ --frame-height:calc(var(--frame-w) * 1.25);
+ --case-gap:clamp(24px,3vw,48px);
+ display:grid;grid-template-columns:minmax(0,1fr) var(--frame-w) minmax(0,1fr);
+ grid-template-rows:auto;align-content:center;align-items:start;gap:var(--case-gap);
+ padding:var(--case-top) var(--pad) var(--case-bottom);overflow:auto;
+}
+#project article{
+ height:var(--frame-height);min-height:0;padding:0;display:flex;align-items:stretch;gap:var(--space-5);min-width:0;
+}
+#project .case-left{grid-column:1;grid-row:1}
+#project .case-right{grid-column:3;grid-row:1}
+#project .case-heading{display:grid;gap:var(--space-2)}
+#project #title,#project #title.planetarium{font-size:clamp(27px,3.8vw,60px);line-height:1;letter-spacing:-.055em;margin:0;text-wrap:balance;overflow-wrap:normal}
+#project #title.planetarium{font-size:clamp(24px,3vw,48px)}
+#title:focus{outline:none}
+#project p{font-size:clamp(16px,1.35vw,22px);line-height:1.26;letter-spacing:-.025em;margin:var(--space-2) 0 0;max-width:29ch;text-wrap:pretty}
+#project #discipline{font-size:clamp(12px,1.05vw,16px);line-height:1.3;letter-spacing:-.01em;color:#626262;margin:0}
+#project small{font-size:11px;letter-spacing:.025em;line-height:1.25;color:#666}
+#project #meta{display:grid;gap:var(--space-3);margin-top:0;width:100%;max-width:310px}
+#project #meta div{border-top:1px solid #1112;padding:var(--space-2) 0 0;display:flex;flex-direction:column;align-items:start;gap:var(--space-1);font-size:13px;letter-spacing:-.015em;line-height:1.25}
+#project #meta div span{display:block;color:#686868;font-size:10px;font-weight:700;letter-spacing:.035em;text-transform:uppercase}
+#project figure{grid-column:2;grid-row:1;align-self:start;justify-self:center;width:100%;height:auto;aspect-ratio:auto;margin:0;min-width:0;display:grid;gap:4px}
+#project #frame{width:100%;height:var(--frame-height);aspect-ratio:4/5;background:#f6f6f4}
+#project #frame:before{inset:-12px;background:
+ var(--l) left 12px top 0/1px 6px,var(--l) right 12px top 0/1px 6px,var(--l) left 12px bottom 0/1px 6px,var(--l) right 12px bottom 0/1px 6px,
+ var(--l) left 0 top 12px/6px 1px,var(--l) right 0 top 12px/6px 1px,var(--l) left 0 bottom 12px/6px 1px,var(--l) right 0 bottom 12px/6px 1px;background-repeat:no-repeat}
+#project #expand{width:100%;height:100%;display:block;touch-action:pan-y;overflow:hidden}
+#project #photo{width:100%;height:100%;object-fit:contain;display:block}
+#project #pager{min-height:40px;display:flex;justify-content:center;align-items:center;gap:2px;max-width:100%;flex-wrap:wrap}
+#project .slide-dot{display:grid;place-items:center;width:32px;height:40px;touch-action:manipulation;border-radius:3px;flex-shrink:0}
+#project .slide-dot:before{content:"";width:6px;height:6px;border:1px solid #6b6b6b;border-radius:50%;transition:background .18s,scale .18s}
+#project .slide-dot.current:before{background:#0a0a0a;border-color:#0a0a0a;scale:1.34}
+#project .slide-dot:hover:before{background:#777}
+#project .case-link{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:auto;border:0;padding:0;line-height:1;text-transform:uppercase;font-size:12px;letter-spacing:.01em;white-space:nowrap;transition:opacity .2s}
+#project .case-link svg{width:48px;height:24px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;stroke-linejoin:bevel;transition:transform .28s var(--ease)}
+#project .case-link.next{align-self:flex-end}
+#project .case-link.previous{align-self:flex-start}
+#project .case-link.previous:hover svg{transform:translateX(-4px)}
+#project .case-link.next:hover svg{transform:translateX(4px)}
+#project .case-link:focus-visible{outline-offset:3px}
+#project .case-link:hover span{opacity:.6}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:901px) and (max-height:740px){
+ #project{--case-top:82px;--case-bottom:88px;--case-gap:clamp(24px,2.6vw,40px)}
+ #project article{gap:16px}
+ #project #meta{gap:8px}
+ #project #meta div{padding-top:6px;gap:2px;font-size:12px}
+ #project #title,#project #title.planetarium{font-size:clamp(24px,3vw,44px)}
+ #project p{font-size:clamp(15px,1.25vw,18px)}
+}
+@media(max-width:900px),(max-height:560px){
+ header{inset:12px var(--pad) auto}
+ .coordinates{font-size:9px;top:calc(100% + 8px)}
+ #work .face{width:max(155vw,122dvh);top:50%;transform:translate(-50%,-43%);opacity:.2}
+ #project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:20px 16px;align-content:start;--case-top:84px;--case-bottom:96px;padding:var(--case-top) var(--pad) var(--case-bottom)}
+ #project .case-left,#project .case-right{display:contents}
+ #project .case-heading{grid-column:1/-1;grid-row:1;gap:4px}
+ #project #title,#project #title.planetarium{font-size:clamp(29px,8vw,46px)}
+ #project figure{grid-column:1/-1;grid-row:2;width:min(100%,36dvh + 60px,420px);margin:0 auto}
+ #project #frame{height:auto;aspect-ratio:4/5}
+ #project .case-right>div{grid-column:1/-1;grid-row:3}
+ #project p{max-width:46ch;font-size:17px}
+ #project #meta{grid-column:1/-1;grid-row:4;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:none}
+ #project .case-link.previous{grid-column:1;grid-row:5;justify-self:start}
+ #project .case-link.next{grid-column:2;grid-row:5;justify-self:end}
+ #project .case-link{gap:8px;font-size:11px;min-height:44px}
+ #project .case-link svg{width:36px}
+ #project .slide-dot{width:32px;min-height:44px}
+}
+@media(max-width:390px){#project .case-link{font-size:10px;gap:5px}#project .case-link svg{width:30px}}
+header{--pad:clamp(16px,2.25vw,32px)}
+#brand .logo svg{margin-left:-3px}
+@media(min-width:901px) and (min-height:561px) and (max-height:640px){
+ #project{--case-top:72px;--case-bottom:80px}
+ #project article{gap:12px}
+ #project #meta{gap:6px}
+ #project #meta div{font-size:11px;padding-top:5px}
+}
+/* V4.3 */
+#work>.grid{background-image:linear-gradient(to right,#e5e5e5 1px,transparent 1px),linear-gradient(to bottom,#e5e5e5 1px,transparent 1px),url(grid.svg);background-position:50% 50%,50% 50%,calc(50% + var(--cell)/2) calc(50% + var(--cell)/2);opacity:1}
+header .coordinates{width:100%;display:flex;justify-content:space-between}
+#coord-x{position:fixed;left:var(--pad)}
+#coord-y{margin-left:auto}
+#work .tile{height:175px}
+#work .label{position:absolute;inset:auto 0 100%;opacity:0;transition:opacity .18s;margin-bottom:12px}
+#work .tile:is(:hover,:focus-visible) .label{opacity:1}
+#work .tile:is(:hover,:focus-visible) img{scale:1}
+#work .media:before{inset:-9px;pointer-events:none}
+#discipline{display:none}
+#project #meta{margin-top:auto;max-width:none;gap:0;grid-template-columns:1fr}
+#project #meta div{display:grid;grid-template-columns:39% 1fr;gap:8px;padding:8px 0;font-size:clamp(11px,.88vw,14px);line-height:1.04;text-transform:uppercase;letter-spacing:-.03em}
+#project #meta div span{font:inherit;color:#767676;letter-spacing:inherit}
+#project #meta b{overflow-wrap:anywhere}
+#project #prevProject{margin-top:0}
+#project .case-link{border:none;letter-spacing:-.04em}
+#project .case-link svg{stroke-width:1.15}
+#project .case-left,#project .case-right{gap:16px}
+#project .case-right small{color:#767676}
+#project #desc{line-height:1.12;letter-spacing:-.035em;font-weight:650}
+#project #photo{user-select:none;-webkit-user-drag:none}
+#about.glass{position:fixed;z-index:6;inset:12px 12px 82px auto;width:min(420px,calc(100% - 24px));display:flex;flex-direction:column;overflow:auto;gap:24px;padding:24px;background:#ffffffd9;animation:openBio .38s both}
+#about.glass article{display:block;height:auto;flex:none}
+#about.glass h1{font-size:clamp(38px,6vw,56px);margin:0 0 12px}
+#about.glass p{font-size:18px;margin:8px 0 24px;line-height:1.13}
+#about.glass a{display:inline-block}
+#dismiss{align-self:flex-end}
+@keyframes openBio{from{transform:translateX(110%)}}
+@media(max-width:900px),(max-height:560px){
+#project #meta div{font-size:13px}
+#project #meta{margin:0}
+#project .case-heading{gap:0}
+#project figure{width:min(calc(100% - 24px),36dvh + 60px,420px)}
+#project #pager{gap:0}
+#project .slide-dot{width:min(32px,10vw)}
+}
+@media(prefers-reduced-motion:reduce){#about.glass{animation:none}}
+#cursor span{display:none!important}
+#project #expand{position:absolute;inset:0}
+@media(max-width:900px),(max-height:560px){
+body:not(.zoom) #project{--mw:min(calc(100vw - var(--pad)*2 - 32px),36dvh + 60px,420px);grid-template-rows:max-content max-content max-content max-content max-content;padding-top:8px;top:72px;overflow-y:auto}
+body:not(.zoom) #project figure{width:var(--mw);height:calc(var(--mw)*1.25 + 48px);grid-template-rows:calc(var(--mw)*1.25) 44px}
+body:not(.zoom) #project #frame{height:calc(var(--mw)*1.25)}
+#project .case-right>div{align-self:start}
+}
+
+/* V4.4 targeted restoration */
+#work .media:before,#project #frame:before{content:"";position:absolute;inset:-20px;--l:linear-gradient(currentColor 0 0);color:#171717;background:
+var(--l) left 20px top 0/1px 12px,var(--l) right 20px top 0/1px 12px,var(--l) left 20px bottom 0/1px 12px,var(--l) right 20px bottom 0/1px 12px,
+var(--l) left 0 top 20px/12px 1px,var(--l) right 0 top 20px/12px 1px,var(--l) left 0 bottom 20px/12px 1px,var(--l) right 0 bottom 20px/12px 1px,
+var(--l) 50% 8px/1px 6px,var(--l) 50% calc(100% - 8px)/1px 6px,var(--l) 8px 50%/6px 1px,var(--l) calc(100% - 8px) 50%/6px 1px;background-repeat:no-repeat;pointer-events:none}
+
+#work .tile{height:193px}
+#work .label{position:static;opacity:1;margin-bottom:8px;color:#a3a3a3}
+#work .label strong{color:#d4d4d4}
+#work .tile:is(:hover,:focus-visible) .label strong{color:#000}
+#work .tile:is(:hover,:focus-visible) img{scale:1.04}
+header .coordinates{position:fixed;left:var(--pad);right:var(--pad);width:auto;top:48px;opacity:.85;font-size:12px}
+#coord-x,#coord-y{position:static;margin:0}
+#project #expand{touch-action:none;user-select:none;cursor:grab;z-index:1}
+#project #expand:active{cursor:grabbing}
+#project #photo{pointer-events:none}
+@media(min-width:901px) and (min-height:561px){
+#project{--case-top:clamp(90px,14dvh,140px);--case-bottom:62px;--pager-h:36px;--case-gap:clamp(24px,3vw,48px)}
+#project #title,#project #title.planetarium{font-size:clamp(48px,6.6vw,112px);line-height:.88;letter-spacing:-.075em}
+#project #meta{margin-top:auto}
+#project .case-link.next{align-self:flex-start;margin-top:auto}
+#project .case-link.previous{align-self:flex-start;margin-top:0}
+#project .case-link{min-height:24px}
+#project #desc{font-size:clamp(15px,1.05vw,19px);line-height:1.02}
+}
+#project .case-link svg{stroke-linecap:round;stroke-linejoin:round}
+
+/* V4.5: Loum proportions, HUD alignment, and wheel-controlled gallery */
+header{--pad:clamp(16px,1.17vw,24px);inset:16px var(--pad) auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;column-gap:20px;row-gap:12px;align-items:start}
+header #brand{justify-self:start}
+header .coordinates{position:static;grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;align-items:center;width:100%;margin:0;line-height:1;font-size:10px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums;opacity:1;color:#666}
+header .coordinates b{color:#fff;font:inherit}
+header .coordinates[hidden]{display:none}
+header #coord-x,header #coord-y{position:static;margin:0}
+#work>.grid{background-image:url(grid.svg);background-position:var(--grid-x) var(--grid-y);background-size:var(--cell) var(--cell);opacity:1}
+#work .tile{width:148px;height:203px}
+#work .media,#work .media img{width:148px;height:185px}
+#work .label{font-size:10px;margin-bottom:8px;color:#999}
+#work .label strong{color:#b4b4b4}
+#work:focus-visible{outline:1px solid #ccc}
+#project #expand{touch-action:pan-y;cursor:pointer}
+#project #expand:active{cursor:pointer}
+#project #meta{margin-top:auto}
+#project #meta div:last-child{padding-bottom:0}
+#project .case-link.next{font-size:11px;gap:8px;align-self:flex-start;text-decoration:none}
+@media(min-width:901px) and (min-height:561px){
+ #project .case-left{justify-content:space-between}
+ #project #meta{margin-top:auto}
+ #project .case-heading{container-type:inline-size}
+ #project #title.planetarium{font-size:min(clamp(48px,6.6vw,112px),16cqw)}
+ #project .case-link.next{margin-top:auto}
+}
+@media(max-width:900px),(max-height:560px){
+ #project #meta{margin-top:0}
+ #project .case-link.next{grid-column:2;grid-row:5;justify-self:end}
+}
+@media(max-width:629px){
+ header{grid-template-columns:auto 1fr;column-gap:12px;row-gap:8px}
+ header .coordinates{font-size:9px}
+}
+
+/* V4.6 — compact navigation and a non-clickable, decoded image gallery. */
+nav button{display:inline-flex;align-items:center;gap:3px;padding:0;white-space:nowrap}
+nav button sup,nav button[aria-current] sup,nav button:hover sup{margin:0;line-height:1;transform:translateY(-3px)}
+nav button[aria-current] sup:after{content:none}
+nav .nav-label{display:inline-flex;align-items:center;gap:3px}
+nav button[aria-current] .nav-label:before{content:"";width:4px;height:4px;border-radius:50%;background:#000;flex:none}
+#project #gallery-stage{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;cursor:default;z-index:1;isolation:isolate}
+#project .gallery-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;background:#f6f6f4}
+#loader #stack{pointer-events:none}
